@@ -1,8 +1,4 @@
-export type ProjectCategory =
-  | "All"
-  | "Full-Stack & AI"
-  | "Data & Python"
-  | "DevOps & Linux";
+export type ProjectCategory = "Full-Stack & AI";
 
 export interface Project {
   id: string;
@@ -10,7 +6,7 @@ export interface Project {
   subtitle: string;
   summary: string;
   highlights: string[];
-  category: Exclude<ProjectCategory, "All">;
+  category: ProjectCategory;
   tags: string[];
   repoUrl?: string;
   liveUrl?: string;
@@ -66,7 +62,7 @@ export const PORTFOLIO = {
       type: "Freelance",
       company: "Self-Employed",
       period: "2023 – Present",
-      location: "Remote · Mumbai",
+      location: "Remote, Mumbai",
       bullets: [
         "Built and shipped full-stack MVPs and internal tools with Next.js, FastAPI, and PostgreSQL, taking ideas from prompt to production deployment.",
         "Developed RAG and agentic LLM workflows in Python, integrating retrieval, prompt engineering, and external APIs into user-facing features.",
@@ -80,7 +76,7 @@ export const PORTFOLIO = {
       type: "Full-time",
       company: "Drishti Works",
       period: "Jan 2022 – Feb 2023",
-      location: "On-site · Mumbai",
+      location: "On-site, Mumbai",
       bullets: [
         "Built Python analysis workflows over AWS Kinesis and S3 using Docker and AWS CLI, improving data quality and accuracy by 65%.",
         "Partnered with the ML team to curate object-detection and image-segmentation datasets, reducing false positives by 70% through systematic annotation and QA.",
@@ -90,17 +86,11 @@ export const PORTFOLIO = {
       skills: ["Python", "Docker", "SQL", "ETL", "AWS Kinesis", "Amazon S3"],
     },
   ] satisfies ExperienceItem[],
-  education: {
-    school: "B.K. Birla College, Mumbai University",
-    location: "Kalyan",
-    degree: "Bachelor of Science, Information Technology",
-    period: "2017 – 2019",
-  },
   projects: [
     {
       id: "gafferdiff",
       title: "GafferDiff",
-      subtitle: "Solo Developer · Production Web App",
+      subtitle: "Solo Developer / Production Web App",
       summary:
         "Full-stack TypeScript Fantasy Premier League mini-league comparator built with Next.js and FastAPI, deployed across two Vercel projects with automated CI and used by 100+ visitors.",
       highlights: [
@@ -128,66 +118,6 @@ export const PORTFOLIO = {
       tags: ["TypeScript", "React 19", "Vite", "Gemini AI", "Firebase", "Cloud Run"],
       repoUrl: "https://github.com/vinitialize/swarajya-trails-app",
       year: "2026",
-    },
-    {
-      id: "zenas-web-catalog",
-      title: "Zena's Web Catalog",
-      subtitle: "vinitialize/zenas_web_Catalog",
-      summary:
-        "Interactive Streamlit catalog powered by live Snowflake SQL queries and Pandas, enabling dynamic style selection and real-time product detail lookups.",
-      highlights: [
-        "Direct Snowflake connector integration using Streamlit secrets.",
-        "Dynamic SQL-backed filters and Pandas DataFrame shaping.",
-      ],
-      category: "Data & Python",
-      tags: ["Python", "Streamlit", "Snowflake", "SQL", "Pandas"],
-      repoUrl: "https://github.com/vinitialize/zenas_web_Catalog",
-      year: "2023",
-    },
-    {
-      id: "first-streamlit-app",
-      title: "Fruit Smoothie & API Explorer",
-      subtitle: "vinitialize/first_streamlit_App",
-      summary:
-        "Data exploration app combining S3-hosted CSV datasets, live Fruityvice REST API normalization, and Snowflake connectivity inside a Streamlit interface.",
-      highlights: [
-        "Multi-select filtering over nutritional CSV datasets in Pandas.",
-        "JSON normalization of live REST API responses with error handling.",
-      ],
-      category: "Data & Python",
-      tags: ["Python", "Streamlit", "Pandas", "REST API", "Snowflake"],
-      repoUrl: "https://github.com/vinitialize/first_streamlit_App",
-      year: "2023",
-    },
-    {
-      id: "basicdockerfile",
-      title: "Docker Hello Captain",
-      subtitle: "vinitialize/basicdockerfile",
-      summary:
-        "Minimal containerization project built on Alpine Linux demonstrating lean image creation and parameterized greeting builds with Docker.",
-      highlights: [
-        "Lightweight Alpine base image for a small security footprint.",
-        "Default and customizable build variants documented step by step.",
-      ],
-      category: "DevOps & Linux",
-      tags: ["Docker", "Alpine Linux", "Containers"],
-      repoUrl: "https://github.com/vinitialize/basicdockerfile",
-      year: "2024",
-    },
-    {
-      id: "sysmdservice",
-      title: "Dummy Systemd Service",
-      subtitle: "vinitialize/sysmdservice",
-      summary:
-        "Hands-on Linux service unit and shell script demonstrating how to configure, enable, monitor, and auto-restart background jobs using systemd.",
-      highlights: [
-        "Unit file structure with network ordering and restart policy.",
-        "Practical reference for systemctl lifecycle and log monitoring.",
-      ],
-      category: "DevOps & Linux",
-      tags: ["Linux", "systemd", "Bash"],
-      repoUrl: "https://github.com/vinitialize/sysmdservice",
-      year: "2024",
     },
   ] satisfies Project[],
   skillGroups: [
@@ -221,14 +151,11 @@ export const PORTFOLIO = {
         "Claude Code",
         "OpenCode",
         "ChatGPT/Codex",
+        "Antigravity",
+        "Windsurf",
+        "GitHub Copilot",
+        "Gemini CLI",
       ],
     },
   ] satisfies SkillGroup[],
 } as const;
-
-export const PROJECT_CATEGORIES: ProjectCategory[] = [
-  "All",
-  "Full-Stack & AI",
-  "Data & Python",
-  "DevOps & Linux",
-];

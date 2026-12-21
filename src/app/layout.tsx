@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { PORTFOLIO } from "@/data/portfolio";
 import "./globals.css";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -36,15 +42,12 @@ export const metadata: Metadata = {
 const themeScript = `
 (function() {
   try {
-    var stored = localStorage.getItem('theme');
-    var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-    if (stored === 'dark' || (!stored && !prefersLight)) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    var allowed = ['dracula', 'monokai', 'tokyo-night', 'obsidian'];
+    var stored = localStorage.getItem('portfolio-theme');
+    var theme = allowed.indexOf(stored) !== -1 ? stored : 'dracula';
+    document.documentElement.setAttribute('data-theme', theme);
   } catch (e) {
-    document.documentElement.classList.add('dark');
+    document.documentElement.setAttribute('data-theme', 'dracula');
   }
 })();
 `;
@@ -57,8 +60,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="dracula"
       suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable} dark`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

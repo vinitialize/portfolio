@@ -1,15 +1,37 @@
+import type { CSSProperties } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
-  Briefcase,
-  GraduationCap,
+  Code2,
+  Container,
+  Database,
+  Layout,
   Mail,
-  MapPin,
+  Server,
+  Sparkles,
+  type LucideIcon,
 } from "lucide-react";
+
+const SKILL_GROUP_ICONS: Record<string, LucideIcon> = {
+  "Programming Languages": Code2,
+  Frontend: Layout,
+  "Backend & APIs": Server,
+  "AI & Data": Database,
+  "DevOps & Testing": Container,
+  "AI Tooling": Sparkles,
+};
+import { AnimatedMetric } from "@/components/AnimatedMetric";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { GlassCursorEffect } from "@/components/GlassCursorEffect";
 import { Navbar } from "@/components/Navbar";
 import { PipelineVisual } from "@/components/PipelineVisual";
 import { ProjectsSection } from "@/components/ProjectsSection";
+import { RevealObserver } from "@/components/RevealObserver";
 import { PORTFOLIO } from "@/data/portfolio";
+
+function revealStyle(index: number): CSSProperties {
+  return { "--reveal-index": index } as CSSProperties;
+}
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -41,72 +63,72 @@ export default function HomePage() {
   const { email, github, linkedin } = PORTFOLIO.socials;
 
   return (
-    <div id="top" className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+    <div id="top" className="relative min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--text)]">
+      <GlassCursorEffect />
+      <RevealObserver />
+      <div
+        aria-hidden="true"
+        className="bg-ambient-hue pointer-events-none fixed inset-0 z-0"
+      />
+      <div className="relative z-10">
       <Navbar />
 
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden border-b border-[var(--border)]">
-          <div className="bg-grid pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
-          <div className="pointer-events-none absolute -top-24 left-1/2 h-80 w-[42rem] -translate-x-1/2 rounded-full bg-[var(--accent)]/12 blur-3xl" />
-
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:py-28 lg:grid-cols-[1.15fr_0.85fr]">
+        <section className="border-b border-[var(--border)]">
+          <div className="mx-auto grid max-w-6xl items-end gap-12 px-6 py-20 md:py-28 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs text-[var(--text-muted)] shadow-sm">
-                <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
-                <MapPin className="h-3.5 w-3.5" />
-                <span>{PORTFOLIO.location}</span>
-                <span className="text-[var(--border)]">|</span>
-                <span className="font-mono text-[var(--text)]">{PORTFOLIO.role}</span>
-              </div>
+              <p className="animate-hero-enter text-sm font-medium text-[var(--text-muted)]">
+                {PORTFOLIO.location}
+                <span aria-hidden="true" className="mx-2 text-[var(--border)]">/</span>
+                <span className="text-[var(--text)]">{PORTFOLIO.role}</span>
+              </p>
 
-              <h1 className="mt-6 text-4xl font-semibold tracking-tight text-[var(--text)] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
+              <h1
+                className="animate-hero-enter mt-5 text-balance text-5xl font-semibold tracking-[-0.035em] text-[var(--text)] sm:text-6xl lg:text-[4.25rem] lg:leading-[1.02]"
+                style={{ animationDelay: "40ms" }}
+              >
                 {PORTFOLIO.name}
-                <span className="mt-1 block text-[var(--text-muted)]">
-                  {PORTFOLIO.headline}
-                </span>
               </h1>
 
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
+              <p
+                className="animate-hero-enter mt-4 max-w-[26ch] font-[family-name:var(--font-display)] text-2xl font-normal leading-snug tracking-[-0.02em] text-[var(--text-muted)] sm:text-[1.75rem]"
+                style={{ animationDelay: "90ms" }}
+              >
+                Full-stack engineer turning ideas into{" "}
+                <span className="text-highlighter text-highlighter-wipe font-medium text-[var(--text)]">
+                  shipped web &amp; AI products
+                </span>
+                .
+              </p>
+
+              <p
+                className="animate-hero-enter mt-6 max-w-[60ch] text-base leading-relaxed text-[var(--text-muted)]"
+                style={{ animationDelay: "140ms" }}
+              >
                 {PORTFOLIO.intro}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div
+                className="animate-hero-enter mt-9 flex flex-wrap items-center gap-3"
+                style={{ animationDelay: "190ms" }}
+              >
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-slate-950 transition hover:opacity-90"
+                  className="press-feedback inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-contrast)] hover:opacity-90"
                 >
                   View projects
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight aria-hidden="true" className="arrow-nudge-right h-4 w-4" />
                 </a>
                 {email && (
                   <a
                     href={`mailto:${email}`}
-                    className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--text)] transition hover:border-[var(--accent)]/60"
+                    className="press-feedback inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--text)] hover:border-[var(--accent)]/60"
                   >
-                    <Mail className="h-4 w-4" />
+                    <Mail aria-hidden="true" className="h-4 w-4" />
                     Email me
                   </a>
                 )}
-                <a
-                  href={github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--text)] transition hover:border-[var(--accent)]/60"
-                >
-                  <GitHubIcon className="h-4 w-4" />
-                  GitHub
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-muted)]" />
-                </a>
-              </div>
-
-              <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-[var(--text-muted)]">
-                <span>Next.js</span>
-                <span>React</span>
-                <span>FastAPI</span>
-                <span>PostgreSQL</span>
-                <span>RAG / LLMs</span>
-                <span>Docker</span>
               </div>
             </div>
 
@@ -116,78 +138,95 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Impact metrics */}
-        <section className="border-b border-[var(--border)] py-12">
-          <div className="mx-auto grid max-w-6xl gap-4 px-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PORTFOLIO.metrics.map((metric) => (
-              <div
-                key={metric.label}
-                className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
-              >
-                <p className="font-mono text-3xl font-semibold tracking-tight text-[var(--accent)]">
-                  {metric.value}
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
-                  {metric.label}
-                </p>
-              </div>
-            ))}
+        {/* Impact metrics — frosted glass hairline band with animated ticks */}
+        <section
+          aria-label="Selected outcomes"
+          data-glass-hover
+          className="glass-band border-b border-[var(--glass-border)]"
+        >
+          <div className="mx-auto max-w-6xl px-6">
+            <dl className="grid divide-y divide-[var(--glass-border)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+              {PORTFOLIO.metrics.map((metric, index) => (
+                <div
+                  key={metric.label}
+                  className={`animate-metric-enter group py-8 sm:px-6 lg:first:pl-0 lg:last:pr-0 ${
+                    index >= 2 ? "sm:border-t sm:border-[var(--glass-border)] lg:border-t-0" : ""
+                  } ${index % 2 === 1 ? "sm:border-l sm:border-[var(--glass-border)] lg:border-l-0" : "sm:pl-0 lg:pl-6"}`}
+                  style={{ animationDelay: `${index * 70}ms` }}
+                >
+                  <div
+                    aria-hidden="true"
+                    className="metric-tick-bar mb-4 h-px w-8 bg-[var(--accent)]"
+                    style={{ animationDelay: `${index * 80}ms` }}
+                  />
+                  <dt className="sr-only">{metric.label}</dt>
+                  <dd className="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-[-0.03em] tabular-nums text-[var(--text)]">
+                    <AnimatedMetric value={metric.value} delayMs={index * 70} />
+                  </dd>
+                  <p className="mt-2 max-w-[24ch] text-xs leading-relaxed text-[var(--text-muted)]">
+                    {metric.label}
+                  </p>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
         {/* Projects */}
         <ProjectsSection />
 
-        {/* Experience & Education */}
+        {/* Experience — open editorial timeline */}
         <section
           id="experience"
-          className="scroll-mt-20 border-y border-[var(--border)] bg-[var(--surface-muted)]/35 py-20"
+          className="scroll-mt-20 border-t border-[var(--border)] py-20"
         >
           <div className="mx-auto max-w-6xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
-              Background
-            </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--text)] sm:text-4xl">
-              Experience &amp; education
-            </h2>
+            <div data-reveal>
+              <h2 className="text-balance text-3xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-4xl">
+                Experience
+              </h2>
+              <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-[var(--text-muted)]">
+                Shipping full-stack MVPs, LLM/RAG integrations, and AWS data pipelines across client and product teams.
+              </p>
+            </div>
 
-            <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_0.6fr] lg:items-start">
-              <div className="space-y-5">
-                {PORTFOLIO.experience.map((job) => (
-                  <article
-                    key={`${job.company}-${job.role}`}
-                    className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6"
-                  >
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="flex items-start gap-3">
-                        <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent)]">
-                          <Briefcase className="h-4 w-4" />
-                        </span>
-                        <div>
-                          <h3 className="text-lg font-semibold tracking-tight text-[var(--text)]">
-                            {job.role}
-                          </h3>
-                          <p className="text-sm text-[var(--text-muted)]">
-                            {job.company} · {job.type}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="text-left font-mono text-xs text-[var(--text-muted)] sm:text-right">
-                        <p className="text-[var(--text)]">{job.period}</p>
-                        <p className="mt-0.5">{job.location}</p>
-                      </div>
-                    </div>
+            <div className="mt-12 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+              {PORTFOLIO.experience.map((job, index) => (
+                <article
+                  key={`${job.company}-${job.role}`}
+                  data-reveal
+                  style={revealStyle(index)}
+                  className="grid gap-6 px-2 py-10 transition-colors duration-150 hover:bg-[var(--accent-soft)]/50 sm:px-4 lg:grid-cols-[15rem_1fr] lg:gap-12"
+                >
+                  <div>
+                    <p className="font-mono text-xs font-medium tabular-nums text-[var(--text)]">
+                      {job.period}
+                    </p>
+                    <p className="mt-1 text-xs text-[var(--text-muted)]">
+                      {job.location}
+                    </p>
+                    <p className="mt-3 text-xs text-[var(--text-muted)]">
+                      {job.company} ({job.type})
+                    </p>
+                  </div>
 
-                    <ul className="mt-5 space-y-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                  <div>
+                    <h3 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text)]">
+                      {job.role}
+                    </h3>
+
+                    <ul className="mt-4 max-w-[68ch] space-y-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
                       {job.bullets.map((bullet) => (
-                        <li key={bullet} className="flex items-start gap-2.5">
-                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
+                        <li key={bullet} className="grid grid-cols-[0.75rem_1fr] gap-2">
+                          <span aria-hidden="true" className="text-[var(--accent)]">
+                            &mdash;
+                          </span>
                           <span>{bullet}</span>
                         </li>
                       ))}
                     </ul>
 
-                    <div className="mt-5 flex flex-wrap gap-1.5">
+                    <div className="mt-6 flex flex-wrap gap-1.5">
                       {job.skills.map((skill) => (
                         <span
                           key={skill}
@@ -197,174 +236,119 @@ export default function HomePage() {
                         </span>
                       ))}
                     </div>
-                  </article>
-                ))}
-              </div>
-
-              <div className="space-y-5">
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--accent)]/30 bg-[var(--accent-soft)] text-[var(--accent)]">
-                    <GraduationCap className="h-4 w-4" />
-                  </span>
-                  <h3 className="mt-4 text-base font-semibold text-[var(--text)]">
-                    Education
-                  </h3>
-                  <p className="mt-2 text-sm font-medium text-[var(--text)]">
-                    {PORTFOLIO.education.degree}
-                  </p>
-                  <p className="mt-1 text-sm text-[var(--text-muted)]">
-                    {PORTFOLIO.education.school}
-                  </p>
-                  <p className="mt-2 font-mono text-xs text-[var(--text-muted)]">
-                    {PORTFOLIO.education.period} · {PORTFOLIO.education.location}
-                  </p>
-                </div>
-
-                <dl className="divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-6 py-2">
-                  <div className="flex items-center justify-between gap-4 py-3.5">
-                    <dt className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
-                      Base
-                    </dt>
-                    <dd className="text-sm font-medium text-[var(--text)]">
-                      {PORTFOLIO.location}
-                    </dd>
                   </div>
-                  <div className="flex items-center justify-between gap-4 py-3.5">
-                    <dt className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
-                      Focus
-                    </dt>
-                    <dd className="text-right text-sm font-medium text-[var(--text)]">
-                      Full-Stack &amp; AI
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-4 py-3.5">
-                    <dt className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
-                      GitHub
-                    </dt>
-                    <dd>
-                      <a
-                        href={github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-mono text-sm text-[var(--accent)] hover:underline"
-                      >
-                        @{PORTFOLIO.handle}
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Skills */}
-        <section id="skills" className="scroll-mt-20 py-20">
-          <div className="mx-auto max-w-6xl px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
-              Toolkit
-            </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--text)] sm:text-4xl">
-              Skills &amp; technologies
-            </h2>
-
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {PORTFOLIO.skillGroups.map((group) => (
-                <div
-                  key={group.title}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6"
-                >
-                  <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                    {group.title}
-                  </h3>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {group.items.map((item) => (
-                      <li
-                        key={item}
-                        className="rounded-md border border-[var(--border)] bg-[var(--surface-muted)] px-2.5 py-1 font-mono text-xs text-[var(--text)]"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Contact */}
+        {/* Skills — hairline-ruled capability matrix */}
+        <section id="skills" className="scroll-mt-20 border-t border-[var(--border)] py-20">
+          <div className="mx-auto max-w-6xl px-6">
+            <div data-reveal>
+              <h2 className="text-balance text-3xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-4xl">
+                Skills &amp; technologies
+              </h2>
+              <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-[var(--text-muted)]">
+                The core languages, frameworks, data layers, and developer tools I use to take projects from idea to production.
+              </p>
+            </div>
+
+            <dl data-reveal className="mt-12 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+              {PORTFOLIO.skillGroups.map((group) => {
+                const Icon = SKILL_GROUP_ICONS[group.title] ?? Code2;
+                return (
+                  <div
+                    key={group.title}
+                    className="grid gap-4 py-6 lg:grid-cols-[15rem_1fr] lg:items-baseline lg:gap-12"
+                  >
+                    <dt className="flex items-center gap-2.5 text-sm font-semibold text-[var(--text)]">
+                      <Icon
+                        aria-hidden="true"
+                        className="h-4 w-4 shrink-0 text-[var(--accent)]"
+                      />
+                      <span>{group.title}</span>
+                    </dt>
+                    <dd className="flex flex-wrap gap-x-2 gap-y-2">
+                      {group.items.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs text-[var(--text)]"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </div>
+        </section>
+
+        {/* Contact — open editorial glass band */}
         <section
           id="contact"
-          className="scroll-mt-20 border-t border-[var(--border)] py-20"
+          className="glass-band scroll-mt-20 border-t border-[var(--glass-border)] py-24"
         >
           <div className="mx-auto max-w-6xl px-6">
-            <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8 sm:p-12">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
-                Connect
-              </p>
-              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--text)] sm:text-4xl">
+            <div data-reveal>
+              <h2 className="max-w-[18ch] text-balance text-4xl font-semibold tracking-[-0.035em] text-[var(--text)] sm:text-5xl">
                 Let&apos;s build something useful.
               </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+              <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-[var(--text-muted)]">
                 Available for full-stack product builds, AI/RAG integrations, and data automation workflows. Reach out by email or explore my work on GitHub.
               </p>
+            </div>
 
-              <div className="mt-7 flex flex-wrap gap-3">
-                {email && (
-                  <a
-                    href={`mailto:${email}`}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-slate-950 transition hover:opacity-90"
-                  >
-                    <Mail className="h-4 w-4" />
-                    {email}
-                  </a>
-                )}
+            <div
+              data-reveal
+              style={revealStyle(1)}
+              className="mt-8 flex flex-wrap gap-3"
+            >
+              {email && <CopyEmailButton email={email} />}
 
+              <a
+                href={github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open GitHub profile"
+                className="press-feedback group inline-flex h-11 items-center overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 text-sm font-medium text-[var(--text)] hover:border-[var(--accent)]/60"
+              >
+                <GitHubIcon className="h-4 w-4 shrink-0" />
+                <span className="inline-flex max-w-0 items-center gap-1 overflow-hidden whitespace-nowrap opacity-0 transition-[max-width,opacity,margin] duration-300 ease-[var(--ease-out)] group-hover:ml-2 group-hover:max-w-28 group-hover:opacity-100 group-focus-visible:ml-2 group-focus-visible:max-w-28 group-focus-visible:opacity-100">
+                  <span>GitHub</span>
+                  <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                </span>
+              </a>
+
+              {linkedin && (
                 <a
-                  href={github}
+                  href={linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] px-5 py-2.5 text-sm font-medium text-[var(--text)] transition hover:border-[var(--accent)]/60"
+                  className="press-feedback inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--text)] hover:border-[var(--accent)]/60"
                 >
-                  <GitHubIcon className="h-4 w-4" />
-                  github.com/{PORTFOLIO.handle}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <LinkedInIcon className="h-4 w-4" />
+                  LinkedIn
                 </a>
-
-                {linkedin && (
-                  <a
-                    href={linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] px-5 py-2.5 text-sm font-medium text-[var(--text)] transition hover:border-[var(--accent)]/60"
-                  >
-                    <LinkedInIcon className="h-4 w-4" />
-                    LinkedIn
-                  </a>
-                )}
-              </div>
+              )}
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-[var(--border)] py-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 text-xs text-[var(--text-muted)] sm:flex-row">
-          <p>
-            © {new Date().getFullYear()} {PORTFOLIO.name} · Built with Next.js &amp; Tailwind CSS
+      <footer className="border-t border-[var(--border)] py-6">
+        <div className="mx-auto max-w-6xl px-6">
+          <p className="font-mono text-[11px] tracking-wide text-[var(--text-muted)] opacity-70">
+            © {new Date().getFullYear()} {PORTFOLIO.name}
+            <span aria-hidden="true" className="mx-2 text-[var(--border)]">·</span>
+            <span>Built with Next.js + Tailwind CSS</span>
           </p>
-          <a
-            href={github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono transition hover:text-[var(--text)]"
-          >
-            github.com/{PORTFOLIO.handle}
-          </a>
         </div>
       </footer>
+      </div>
     </div>
   );
 }
