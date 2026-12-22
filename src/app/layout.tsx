@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
-import { PORTFOLIO } from "@/data/portfolio";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -22,18 +21,18 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${PORTFOLIO.name} — Full-Stack Engineer & AI Product Builder`,
+  title: "Vinit - Full Stack Engineer & AI Product Builder",
   description:
     "Portfolio of Vinit Bamhane: Full-Stack Engineer and AI Product Builder shipping web products with Next.js, React, FastAPI, PostgreSQL, and LLM/RAG workflows.",
   openGraph: {
-    title: `${PORTFOLIO.name} — Full-Stack Engineer & AI Product Builder`,
+    title: "Vinit - Full Stack Engineer & AI Product Builder",
     description:
       "Full-stack web products, AI/RAG workflows, and reliable data pipelines with Next.js, FastAPI, PostgreSQL, and Python.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${PORTFOLIO.name} — Full-Stack Engineer & AI Product Builder`,
+    title: "Vinit - Full Stack Engineer & AI Product Builder",
     description:
       "Full-stack web products, AI/RAG workflows, and reliable data pipelines with Next.js, FastAPI, PostgreSQL, and Python.",
   },
