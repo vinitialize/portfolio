@@ -138,21 +138,6 @@ export const PORTFOLIO = {
       liveUrl: "https://mandiparchi.vercel.app",
       year: "2026",
     },
-    {
-      id: "swarajya-trails",
-      title: "Swarajya Trails",
-      subtitle: "vinitialize/swarajya-trails-app",
-      summary:
-        "React and TypeScript trekking itinerary generator for Maharashtra's historical forts, powered by Google Gemini AI with weather forecasts, interactive maps, and secret-managed cloud deployment.",
-      highlights: [
-        "AI-assisted custom trip planning with region, difficulty, and trail filters.",
-        "Real-time weather integration, Google Maps support, Docker/nginx, Firebase, and Cloud Run setup.",
-      ],
-      category: "Full-Stack & AI",
-      tags: ["TypeScript", "React 19", "Vite", "Gemini AI", "Firebase", "Cloud Run"],
-      repoUrl: "https://github.com/vinitialize/swarajya-trails-app",
-      year: "2026",
-    },
   ] satisfies Project[],
   skillGroups: [
     {
