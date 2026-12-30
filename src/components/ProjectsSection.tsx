@@ -95,17 +95,30 @@ function ProjectCard({
           ))}
         </div>
 
-        {project.repoUrl && (
+        {(project.liveUrl || project.repoUrl) && (
           <div className="flex items-center gap-5 text-sm font-medium">
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[var(--text)] underline-offset-4 transition-colors duration-150 hover:text-[var(--accent)] hover:underline"
-            >
-              Source
-              <ArrowUpRight aria-hidden="true" className="arrow-nudge-up-right h-3.5 w-3.5" />
-            </a>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[var(--text)] underline-offset-4 transition-colors duration-150 hover:text-[var(--accent)] hover:underline"
+              >
+                Live
+                <ArrowUpRight aria-hidden="true" className="arrow-nudge-up-right h-3.5 w-3.5" />
+              </a>
+            )}
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[var(--text)] underline-offset-4 transition-colors duration-150 hover:text-[var(--accent)] hover:underline"
+              >
+                Source
+                <ArrowUpRight aria-hidden="true" className="arrow-nudge-up-right h-3.5 w-3.5" />
+              </a>
+            )}
           </div>
         )}
       </div>
