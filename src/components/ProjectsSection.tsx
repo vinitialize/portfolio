@@ -62,7 +62,7 @@ function ProjectCard({
       </div>
 
       <div
-        className={`mt-5 gap-8 ${
+        className={`mt-5 flex-1 gap-8 ${
           spanTwo ? "grid lg:grid-cols-[1fr_1.1fr] lg:items-start" : ""
         }`}
       >
@@ -83,7 +83,7 @@ function ProjectCard({
         </ul>
       </div>
 
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)]/70 pt-5">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)]/70 pt-5">
         <div className="flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
             <span
@@ -138,7 +138,7 @@ export function ProjectsSection() {
               Projects
             </h2>
             <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-[var(--text-muted)]">
-              Selected production web products and AI-powered applications.
+              Production web apps, privacy-first AI systems, and automated data pipelines.
             </p>
           </div>
           <p className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
@@ -146,12 +146,12 @@ export function ProjectsSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5">
+        <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
           {projects.map((project, index) => (
             <ProjectCard
               key={project.id}
               project={project}
-              spanTwo
+              spanTwo={projects.length % 2 === 1 && index === 0}
               revealIndex={index}
             />
           ))}
