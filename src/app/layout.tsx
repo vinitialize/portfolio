@@ -21,20 +21,26 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://vinit.is-a.dev"),
   title: "Vinit - Full Stack Engineer & AI Product Builder",
   description:
-    "Portfolio of Vinit Bamhane: Full-Stack Engineer and AI Product Builder shipping web products with Next.js, React, FastAPI, PostgreSQL, and LLM/RAG workflows.",
+    "Portfolio of Vinit Bamhane: Full-Stack Engineer and AI Product Builder shipping production web apps, privacy-first AI systems, and automated data pipelines (GafferDiff, SetuKavach, MandiParchi).",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Vinit - Full Stack Engineer & AI Product Builder",
     description:
-      "Full-stack web products, AI/RAG workflows, and reliable data pipelines with Next.js, FastAPI, PostgreSQL, and Python.",
+      "Production web apps, privacy-first AI systems, and automated data pipelines built with Next.js, FastAPI, LangGraph, DuckDB, and PostgreSQL.",
+    url: "https://vinit.is-a.dev",
+    siteName: "Vinit Bamhane",
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Vinit - Full Stack Engineer & AI Product Builder",
     description:
-      "Full-stack web products, AI/RAG workflows, and reliable data pipelines with Next.js, FastAPI, PostgreSQL, and Python.",
+      "Production web apps, privacy-first AI systems, and automated data pipelines built with Next.js, FastAPI, LangGraph, DuckDB, and PostgreSQL.",
   },
 };
 
